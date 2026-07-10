@@ -1,8 +1,11 @@
-# Hangfire.SqliteStorage
+# SqliteStorage.Hangfire
 
 A lightweight, concurrency-safe SQLite storage for [Hangfire](https://www.hangfire.io/), built on
 [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/). No external
 database server required — point it at a file and go.
+
+> The package ships as `SqliteStorage.Hangfire` because the `Hangfire.*` ID prefix
+> is reserved on nuget.org; the assembly and namespace are `Hangfire.Sqlite`.
 
 ```csharp
 GlobalConfiguration.Configuration.UseSqliteStorage("hangfire.db");
@@ -38,7 +41,7 @@ parallel workers and multiple processes sharing the same database file.
 ## Installation
 
 ```
-dotnet add package Hangfire.SqliteStorage
+dotnet add package SqliteStorage.Hangfire
 ```
 
 ## Usage

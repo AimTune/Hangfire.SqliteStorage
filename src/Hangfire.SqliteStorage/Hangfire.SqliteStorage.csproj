@@ -14,7 +14,9 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Package metadata">
-    <PackageId>Hangfire.SqliteStorage</PackageId>
+    <!-- 'Hangfire.*' is a reserved ID prefix on nuget.org, so the package ships
+         under its own root while the assembly/namespace stay Hangfire.Sqlite. -->
+    <PackageId>SqliteStorage.Hangfire</PackageId>
     <!-- Default local version; releases override this via
          `dotnet pack -p:Version=X.Y.Z` from the git tag (see release.yml). -->
     <Version>0.1.0-local</Version>
