@@ -43,7 +43,6 @@ jobs:
           dotnet nuget push "artifacts/*.nupkg"
           --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
           --source https://api.nuget.org/v3/index.json
-          --skip-duplicate
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v2
