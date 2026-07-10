@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Hangfire.SqliteStorage\Hangfire.SqliteStorage.csproj" />
+    <ProjectReference Include="..\..\src\SqliteStorage.Hangfire\SqliteStorage.Hangfire.csproj" />
   </ItemGroup>
 
 </Project>

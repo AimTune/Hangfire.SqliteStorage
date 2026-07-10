@@ -27,10 +27,10 @@ jobs:
         run: dotnet build -c Release -p:Version=$VERSION -p:ContinuousIntegrationBuild=true
 
       - name: Test
-        run: dotnet test tests/Hangfire.SqliteStorage.Tests/Hangfire.SqliteStorage.Tests.csproj -c Release --no-build
+        run: dotnet test tests/SqliteStorage.Hangfire.Tests/SqliteStorage.Hangfire.Tests.csproj -c Release --no-build
 
       - name: Pack
-        run: dotnet pack src/Hangfire.SqliteStorage/Hangfire.SqliteStorage.csproj -c Release --no-build -p:Version=$VERSION -p:ContinuousIntegrationBuild=true -o artifacts
+        run: dotnet pack src/SqliteStorage.Hangfire/SqliteStorage.Hangfire.csproj -c Release --no-build -p:Version=$VERSION -p:ContinuousIntegrationBuild=true -o artifacts
 
       - name: NuGet login (Trusted Publishing / OIDC)
         id: login

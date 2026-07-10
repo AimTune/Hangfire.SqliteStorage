@@ -14,9 +14,6 @@ public class StorageConnectionFacts : IClassFixture<TestStorageFixture>
         _fixture = fixture;
     }
 
-    public static void SampleMethod(string argument)
-    {
-    }
 
     [Fact]
     public void CreateExpiredJob_And_GetJobData_Roundtrip()
@@ -24,7 +21,7 @@ public class StorageConnectionFacts : IClassFixture<TestStorageFixture>
         using var connection = _fixture.Storage.GetConnection();
 
         var jobId = connection.CreateExpiredJob(
-            Job.FromExpression(() => SampleMethod("hello")),
+            Job.FromExpression(() => TestJobs.SampleMethod("hello")),
             new Dictionary<string, string> { { "CurrentCulture", "tr-TR" } },
             DateTime.UtcNow,
             TimeSpan.FromDays(1));
@@ -34,7 +31,7 @@ public class StorageConnectionFacts : IClassFixture<TestStorageFixture>
         var jobData = connection.GetJobData(jobId);
         Assert.NotNull(jobData);
         Assert.Null(jobData.LoadException);
-        Assert.Equal(nameof(SampleMethod), jobData.Job.Method.Name);
+        Assert.Equal(nameof(TestJobs.SampleMethod), jobData.Job.Method.Name);
         Assert.Equal("hello", jobData.Job.Args[0]);
         Assert.Equal("tr-TR", connection.GetJobParameter(jobId, "CurrentCulture"));
     }
@@ -45,7 +42,7 @@ public class StorageConnectionFacts : IClassFixture<TestStorageFixture>
         using var connection = _fixture.Storage.GetConnection();
 
         var jobId = connection.CreateExpiredJob(
-            Job.FromExpression(() => SampleMethod("state")),
+            Job.FromExpression(() => TestJobs.SampleMethod("state")),
             new Dictionary<string, string>(),
             DateTime.UtcNow,
             TimeSpan.FromDays(1));
@@ -71,7 +68,7 @@ public class StorageConnectionFacts : IClassFixture<TestStorageFixture>
         using var connection = _fixture.Storage.GetConnection();
 
         var jobId = connection.CreateExpiredJob(
-            Job.FromExpression(() => SampleMethod("fetch")),
+            Job.FromExpression(() => TestJobs.SampleMethod("fetch")),
             new Dictionary<string, string>(),
             DateTime.UtcNow,
             TimeSpan.FromDays(1));
@@ -105,7 +102,7 @@ public class StorageConnectionFacts : IClassFixture<TestStorageFixture>
         using var connection = _fixture.Storage.GetConnection();
 
         var jobId = connection.CreateExpiredJob(
-            Job.FromExpression(() => SampleMethod("requeue")),
+            Job.FromExpression(() => TestJobs.SampleMethod("requeue")),
             new Dictionary<string, string>(),
             DateTime.UtcNow,
             TimeSpan.FromDays(1));

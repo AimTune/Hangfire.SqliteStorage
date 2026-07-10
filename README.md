@@ -96,8 +96,8 @@ Hangfire API stays the same.
 
 ## Project layout
 
-- `src/Hangfire.SqliteStorage` — the storage library (`netstandard2.0` + `net8.0`)
-- `tests/Hangfire.SqliteStorage.Tests` — unit tests plus an end-to-end test that runs a real
+- `src/SqliteStorage.Hangfire` — the storage library (`netstandard2.0` + `net8.0`)
+- `tests/SqliteStorage.Hangfire.Tests` — unit tests plus an end-to-end test that runs a real
   `BackgroundJobServer` with `Hangfire.Console` under parallel load
 - `samples/WebSample` — ASP.NET Core sample with the dashboard, console output, recurring and
   delayed jobs

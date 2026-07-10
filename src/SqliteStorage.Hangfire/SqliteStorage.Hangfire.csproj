@@ -12,8 +12,6 @@
          if a public member is left undocumented. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-    <!-- Assembly, root namespace and package ID are all aligned; the project
-         file/folder name is historical and irrelevant to consumers. -->
     <AssemblyName>SqliteStorage.Hangfire</AssemblyName>
     <RootNamespace>SqliteStorage.Hangfire</RootNamespace>
   </PropertyGroup>

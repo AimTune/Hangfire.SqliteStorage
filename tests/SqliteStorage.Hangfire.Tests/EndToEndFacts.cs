@@ -1,7 +1,5 @@
-using System.Collections.Concurrent;
 using Hangfire;
 using Hangfire.Console;
-using Hangfire.Server;
 using Hangfire.States;
 
 namespace SqliteStorage.Hangfire.Tests;
@@ -16,7 +14,6 @@ namespace SqliteStorage.Hangfire.Tests;
 /// </summary>
 public class EndToEndFacts : IClassFixture<TestStorageFixture>
 {
-    private static readonly ConcurrentDictionary<string, int> CompletedJobs = new();
 
     private readonly TestStorageFixture _fixture;
 
@@ -25,14 +22,6 @@ public class EndToEndFacts : IClassFixture<TestStorageFixture>
         _fixture = fixture;
     }
 
-    public static void ConsoleJob(PerformContext context, string runId, int index)
-    {
-        for (var line = 0; line < 20; line++)
-        {
-            context.WriteLine($"run {runId} job {index} line {line}");
-        }
-        CompletedJobs.AddOrUpdate($"{runId}:{index}", 1, (_, value) => value + 1);
-    }
 
     [Fact]
     public void Parallel_Console_Jobs_And_Schedulers_Complete_Without_Storage_Errors()
@@ -57,12 +46,12 @@ public class EndToEndFacts : IClassFixture<TestStorageFixture>
             for (var i = 0; i < jobCount; i++)
             {
                 var index = i;
-                jobIds.Add(client.Enqueue(() => ConsoleJob(null, runId, index)));
+                jobIds.Add(client.Enqueue(() => TestJobs.ConsoleJob(null, runId, index)));
             }
 
             // A delayed job exercises the schedule poller (the
             // 'locks:schedulepoller' distributed lock from the failure logs).
-            jobIds.Add(client.Schedule(() => ConsoleJob(null, runId, 9999), TimeSpan.FromSeconds(1)));
+            jobIds.Add(client.Schedule(() => TestJobs.ConsoleJob(null, runId, 9999), TimeSpan.FromSeconds(1)));
 
             WaitUntilFinished(jobIds, TimeSpan.FromSeconds(90));
         }
@@ -75,7 +64,7 @@ public class EndToEndFacts : IClassFixture<TestStorageFixture>
             Assert.Equal(SucceededState.StateName, jobData.State);
         }
 
-        Assert.Equal(jobCount + 1, CompletedJobs.Keys.Count(key => key.StartsWith(runId)));
+        Assert.Equal(jobCount + 1, TestJobs.CompletedJobs.Keys.Count(key => key.StartsWith(runId)));
 
         // Console lines are stored in sets; make sure they actually landed.
         using (var connection = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={_fixture.DatabasePath}"))

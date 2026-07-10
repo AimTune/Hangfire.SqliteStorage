@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/WebSample/WebSample.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SqliteStorage.Hangfire/SqliteStorage.Hangfire.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SqliteStorage.Hangfire.Tests/SqliteStorage.Hangfire.Tests.csproj" />
+  </Folder>
+</Solution>

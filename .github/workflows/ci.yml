@@ -31,4 +31,4 @@ jobs:
         run: dotnet build --configuration Release --no-restore
 
       - name: Test (Release)
-        run: dotnet test tests/Hangfire.SqliteStorage.Tests/Hangfire.SqliteStorage.Tests.csproj --configuration Release --no-build --verbosity normal
+        run: dotnet test tests/SqliteStorage.Hangfire.Tests/SqliteStorage.Hangfire.Tests.csproj --configuration Release --no-build --verbosity normal
