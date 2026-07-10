@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- netstandard2.0 keeps .NET Framework 4.7.2+ / older runtimes in reach;
+         net8.0 gives modern consumers trimming-friendly, up-to-date bits. -->
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <LangVersion>12</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <!-- Ship IntelliSense docs with the package; the build fails loudly (CS1591)
+         if a public member is left undocumented. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Package metadata">
+    <PackageId>Hangfire.SqliteStorage</PackageId>
+    <!-- Default local version; releases override this via
+         `dotnet pack -p:Version=X.Y.Z` from the git tag (see release.yml). -->
+    <Version>0.1.0-local</Version>
+    <Authors>AimTune</Authors>
+    <Description>A lightweight, concurrency-safe SQLite storage for Hangfire built on Microsoft.Data.Sqlite. No external database server required. Works with Hangfire.Console, the dashboard, recurring and delayed jobs.</Description>
+    <PackageTags>hangfire;sqlite;storage;background-jobs;jobs;queue</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/AimTune/Hangfire.SqliteStorage</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/AimTune/Hangfire.SqliteStorage</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Shown on the package's nuget.org page. -->
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Hangfire.Core" Version="1.8.*" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.*" />
+    <!-- Lift vulnerable transitive dependencies (NU1903) to patched versions. -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.*" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+</Project>
