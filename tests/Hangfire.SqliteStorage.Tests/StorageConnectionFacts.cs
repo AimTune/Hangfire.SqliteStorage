@@ -3,7 +3,7 @@ using Hangfire.Server;
 using Hangfire.States;
 using Hangfire.Storage;
 
-namespace Hangfire.Sqlite.Tests;
+namespace SqliteStorage.Hangfire.Tests;
 
 public class StorageConnectionFacts : IClassFixture<TestStorageFixture>
 {

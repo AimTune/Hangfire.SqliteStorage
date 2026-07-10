@@ -1,4 +1,4 @@
-namespace Hangfire.Sqlite.Internal
+namespace SqliteStorage.Hangfire.Internal
 {
     /// <summary>
     /// Creates the schema on first use and switches the database to WAL mode.

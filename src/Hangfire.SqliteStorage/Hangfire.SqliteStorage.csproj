@@ -11,11 +11,16 @@
     <!-- Ship IntelliSense docs with the package; the build fails loudly (CS1591)
          if a public member is left undocumented. -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- Assembly, root namespace and package ID are all aligned; the project
+         file/folder name is historical and irrelevant to consumers. -->
+    <AssemblyName>SqliteStorage.Hangfire</AssemblyName>
+    <RootNamespace>SqliteStorage.Hangfire</RootNamespace>
   </PropertyGroup>
 
   <PropertyGroup Label="Package metadata">
     <!-- 'Hangfire.*' is a reserved ID prefix on nuget.org, so the package ships
-         under its own root while the assembly/namespace stay Hangfire.Sqlite. -->
+         under its own root. -->
     <PackageId>SqliteStorage.Hangfire</PackageId>
     <!-- Default local version; releases override this via
          `dotnet pack -p:Version=X.Y.Z` from the git tag (see release.yml). -->

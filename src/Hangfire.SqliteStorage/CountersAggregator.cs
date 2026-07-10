@@ -1,9 +1,9 @@
 using System.Threading;
 using Hangfire.Logging;
 using Hangfire.Server;
-using Hangfire.Sqlite.Internal;
+using SqliteStorage.Hangfire.Internal;
 
-namespace Hangfire.Sqlite
+namespace SqliteStorage.Hangfire
 {
     /// <summary>
     /// Background maintenance: folds the append-only Counter rows into single

@@ -7,11 +7,11 @@ using System.Text;
 using System.Threading;
 using Hangfire.Common;
 using Hangfire.Server;
-using Hangfire.Sqlite.Internal;
+using SqliteStorage.Hangfire.Internal;
 using Hangfire.Storage;
 using Microsoft.Data.Sqlite;
 
-namespace Hangfire.Sqlite
+namespace SqliteStorage.Hangfire
 {
     /// <summary>
     /// The read/write API Hangfire uses for everything except monitoring: creating

@@ -1,6 +1,6 @@
 using System;
 
-namespace Hangfire.Sqlite.Internal
+namespace SqliteStorage.Hangfire.Internal
 {
     /// <summary>
     /// All timestamps in this storage are persisted as milliseconds since the Unix

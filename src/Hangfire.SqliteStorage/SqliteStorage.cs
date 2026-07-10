@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using Hangfire;
 using Hangfire.Server;
-using Hangfire.Sqlite.Internal;
 using Hangfire.Storage;
+using SqliteStorage.Hangfire.Internal;
 
-namespace Hangfire.Sqlite
+namespace SqliteStorage.Hangfire
 {
     /// <summary>
     /// A lightweight, concurrency-safe SQLite storage for Hangfire built on

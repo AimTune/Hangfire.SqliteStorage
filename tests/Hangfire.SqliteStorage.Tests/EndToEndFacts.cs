@@ -1,9 +1,10 @@
 using System.Collections.Concurrent;
+using Hangfire;
 using Hangfire.Console;
 using Hangfire.Server;
 using Hangfire.States;
 
-namespace Hangfire.Sqlite.Tests;
+namespace SqliteStorage.Hangfire.Tests;
 
 /// <summary>
 /// Runs a real BackgroundJobServer against the SQLite storage with the

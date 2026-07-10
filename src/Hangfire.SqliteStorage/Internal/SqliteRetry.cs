@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using Microsoft.Data.Sqlite;
 
-namespace Hangfire.Sqlite.Internal
+namespace SqliteStorage.Hangfire.Internal
 {
     /// <summary>
     /// Retries operations that fail with a transient SQLite error. SQLite allows a

@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using Microsoft.Data.Sqlite;
 
-namespace Hangfire.Sqlite.Internal
+namespace SqliteStorage.Hangfire.Internal
 {
     /// <summary>
     /// Creates short-lived connections on demand. There is deliberately no shared,

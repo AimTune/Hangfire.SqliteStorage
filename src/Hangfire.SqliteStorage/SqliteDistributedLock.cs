@@ -2,10 +2,10 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using Hangfire.Logging;
-using Hangfire.Sqlite.Internal;
+using SqliteStorage.Hangfire.Internal;
 using Hangfire.Storage;
 
-namespace Hangfire.Sqlite
+namespace SqliteStorage.Hangfire
 {
     /// <summary>
     /// Lease-based cross-process lock. Hangfire acquires these constantly — the

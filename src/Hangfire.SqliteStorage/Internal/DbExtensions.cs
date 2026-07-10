@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Data.Sqlite;
 
-namespace Hangfire.Sqlite.Internal
+namespace SqliteStorage.Hangfire.Internal
 {
     /// <summary>
     /// Minimal ADO.NET convenience layer — a deliberate stand-in for Dapper that

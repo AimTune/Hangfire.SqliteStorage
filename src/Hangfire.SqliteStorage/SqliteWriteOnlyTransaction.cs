@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Hangfire.Common;
-using Hangfire.Sqlite.Internal;
+using SqliteStorage.Hangfire.Internal;
 using Hangfire.States;
 using Hangfire.Storage;
 using Microsoft.Data.Sqlite;
 
-namespace Hangfire.Sqlite
+namespace SqliteStorage.Hangfire
 {
     /// <summary>
     /// Hangfire's unit-of-work: state changes, queue additions, counter increments

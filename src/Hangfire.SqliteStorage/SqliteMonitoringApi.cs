@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Hangfire.Common;
-using Hangfire.Sqlite.Internal;
+using SqliteStorage.Hangfire.Internal;
 using Hangfire.States;
 using Hangfire.Storage;
 using Hangfire.Storage.Monitoring;
 using Microsoft.Data.Sqlite;
 
-namespace Hangfire.Sqlite
+namespace SqliteStorage.Hangfire
 {
     /// <summary>
     /// Read-only API that powers every page of the Hangfire dashboard: the home

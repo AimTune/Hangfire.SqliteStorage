@@ -5,7 +5,8 @@ A lightweight, concurrency-safe SQLite storage for [Hangfire](https://www.hangfi
 database server required — point it at a file and go.
 
 > The package ships as `SqliteStorage.Hangfire` because the `Hangfire.*` ID prefix
-> is reserved on nuget.org; the assembly and namespace are `Hangfire.Sqlite`.
+> is reserved on nuget.org. The assembly and namespace carry the same name; the
+> `UseSqliteStorage()` extension lives in the `Hangfire` namespace for discoverability.
 
 ```csharp
 GlobalConfiguration.Configuration.UseSqliteStorage("hangfire.db");

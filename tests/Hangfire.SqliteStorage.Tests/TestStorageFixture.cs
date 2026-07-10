@@ -1,7 +1,7 @@
-using Hangfire.Sqlite;
+using SqliteStorage.Hangfire;
 using Microsoft.Data.Sqlite;
 
-namespace Hangfire.Sqlite.Tests;
+namespace SqliteStorage.Hangfire.Tests;
 
 /// <summary>
 /// Creates an isolated SQLite database file per test class and cleans it up afterwards.

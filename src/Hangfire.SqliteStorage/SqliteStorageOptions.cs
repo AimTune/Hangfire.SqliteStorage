@@ -1,6 +1,6 @@
 using System;
 
-namespace Hangfire.Sqlite
+namespace SqliteStorage.Hangfire
 {
     /// <summary>
     /// Tuning knobs for <see cref="SqliteStorage"/>. The defaults are sensible for
