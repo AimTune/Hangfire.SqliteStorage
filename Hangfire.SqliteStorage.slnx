@@ -1,7 +1,0 @@
-<Solution>
-  <Folder Name="/samples/">
-    <Project Path="samples/WebSample/WebSample.csproj" />
-  </Folder>
-  <Folder Name="/src/" />
-  <Folder Name="/tests/" />
-</Solution>
